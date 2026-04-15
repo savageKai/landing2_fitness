@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Энергия | Фитнес-клуб</title>
+    <style>
+        /* ----- СБРОС И БАЗОВЫЕ СТИЛИ ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #2C2C2C;  /* тёмно-серый для основного текста */
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- ТИПОГРАФИКА ----- */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #1F1F1F;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #FF6B35;   /* оранжевый акцент */
+            margin: 0.75rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* ----- КНОПКИ И ЭЛЕМЕНТЫ (оранжевый #FF6B35) ----- */
+        .btn {
+            display: inline-block;
+            background-color: #FF6B35;
+            color: white;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 5px 12px rgba(255, 107, 53, 0.25);
+        }
+        .btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(255, 107, 53, 0.35);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* ---------- ШАПКА (header) ---------- */
+        .header {
+            background: #FFFFFF;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background-color: rgba(255,255,255,0.96);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #FF6B35;   /* оранжевый логотип */
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FF6B35 0%, #e05a2a 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .header .btn {
+            padding: 10px 28px;
+            font-size: 0.95rem;
+        }
+
+        /* ---------- БЛОК УСЛУГ (3 карточки) ---------- */
+        .services {
+            padding: 80px 0 60px;
+            background: #FEFCFA;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            text-align: center;
+            padding-bottom: 28px;
+            border: 1px solid #ffefe6;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px rgba(255, 107, 53, 0.12);
+            border-color: #FF6B35;
+        }
+        /* заглушка для изображений услуг */
+        .service-img {
+            background: #FFF3ED;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #FF6B35;
+            background-image: linear-gradient(145deg, #fff5ef 0%, #ffede5 100%);
+        }
+        .service-img span {
+            background: rgba(255,255,255,0.8);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #FF6B35;
+            backdrop-filter: blur(2px);
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin: 22px 0 12px;
+            color: #1F1F1F;
+        }
+        .service-card p {
+            padding: 0 20px;
+            color: #4a4a4a;
+            font-size: 0.95rem;
+        }
+
+        /* ---------- БЛОК «НАШИ ТРЕНЕРЫ» (3 карточки) ---------- */
+        .trainers {
+            padding: 70px 0 80px;
+            background: #ffffff;
+            border-top: 1px solid #f5f0eb;
+            border-bottom: 1px solid #f5f0eb;
+        }
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+        .trainer-card {
+            background: #FFFFFF;
+            border-radius: 36px;
+            text-align: center;
+            padding: 25px 20px 30px;
+            transition: 0.2s;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f2e4dc;
+        }
+        .trainer-card:hover {
+            box-shadow: 0 20px 30px rgba(255, 107, 53, 0.1);
+            transform: scale(1.01);
+        }
+        /* фото-заглушка */
+        .trainer-photo {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            background: #FF6B35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(145deg, #FF6B35, #e05a2a);
+            color: white;
+            box-shadow: 0 8px 18px rgba(255, 107, 53, 0.3);
+        }
+        .trainer-photo span {
+            font-size: 3rem;
+            opacity: 0.9;
+        }
+        .trainer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+            color: #1F1F1F;
+        }
+        .trainer-card p {
+            color: #FF6B35;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .trainer-desc {
+            font-size: 0.85rem;
+            color: #5f5f5f;
+            margin-top: 10px;
+        }
+
+        /* ---------- ФОРМА ОБРАТНОЙ СВЯЗИ ---------- */
+        .callback-form {
+            padding: 70px 0 80px;
+            background: #FEFAF8;
+        }
+        .form-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            padding: 36px 40px 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ffefe6;
+        }
+        .form-group {
+            margin-bottom: 26px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2C2C2C;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: 1.5px solid #e6dbd4;
+            border-radius: 60px;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+        }
+        .callback-form .btn {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 14px;
+            margin-top: 12px;
+            background-color: #FF6B35;
+            font-weight: 800;
+        }
+
+        /* ---------- ПОДВАЛ (footer) ---------- */
+        .footer {
+            background: #1E1E1E;   /* тёмно-серый фон подвала */
+            color: #d6d6d6;
+            padding: 32px 0;
+            text-align: center;
+            border-top: 3px solid #FF6B35;
+        }
+        .footer p {
+            opacity: 0.85;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- АДАПТИВ (медиа-запросы) ---------- */
+        @media (max-width: 900px) {
+            .services-grid, .trainers-grid {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo {
+                font-size: 1.8rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;   /* на телефоне — колонка */
+                gap: 30px;
+            }
+            .trainers-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+            .trainer-photo {
+                width: 130px;
+                height: 130px;
+            }
+            .form-card {
+                padding: 28px 20px 36px;
+            }
+            .header .btn {
+                width: 80%;
+                max-width: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .service-img {
+                height: 140px;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= ШАПКА С ЛОГОТИПОМ И КНОПКОЙ "ЗАПИСАТЬСЯ" ================= -->
+<header class="header">
+    <div class="container">
+        <div class="logo">💪 ЭНЕРГИЯ</div>
+        <!-- кнопка ведёт к форме обратной связи -->
+        <a href="#feedback-form" class="btn">📅 Записаться</a>
+    </div>
+</header>
+
+<main>
+    <!-- ================= БЛОК УСЛУГ: 3 УСЛУГИ ================= -->
+    <section class="services">
+        <div class="container">
+            <h2>Что мы предлагаем</h2>
+            <div class="services-grid">
+                <!-- 1. Персональные тренировки -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <span>🏋️‍♂️ placeholder</span>
+                    </div>
+                    <h3>Персональные тренировки</h3>
+                    <p>Индивидуальная программа под ваши цели. Тренер наставник, контроль техники и максимальный результат за короткий срок.</p>
+                </div>
+                <!-- 2. Групповые занятия -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <span>👥 placeholder</span>
+                    </div>
+                    <h3>Групповые занятия</h3>
+                    <p>Функциональный тренинг, кроссфит, танцы. Заряд энергии, мотивация группы и невероятная атмосфера.</p>
+                </div>
+                <!-- 3. Йога -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <span>🧘 placeholder</span>
+                    </div>
+                    <h3>Йога</h3>
+                    <p>Гармония тела и духа. Хатха-йога, стретчинг, дыхательные практики. Восстановление баланса.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= БЛОК «НАШИ ТРЕНЕРЫ» (3 КАРТОЧКИ) ================= -->
+    <section class="trainers">
+        <div class="container">
+            <h2>Наши тренеры</h2>
+            <div class="trainers-grid">
+                <!-- карточка тренера 1 -->
+                <div class="trainer-card">
+                    <div class="trainer-photo">
+                        <span>🏋️‍♀️</span>
+                    </div>
+                    <h3>Анна Ковалёва</h3>
+                    <p>Персональный тренер / Функциональный тренинг</p>
+                    <div class="trainer-desc">Стаж 8 лет, эксперт по снижению веса и коррекции фигуры.</div>
+                </div>
+                <!-- карточка тренера 2 -->
+                <div class="trainer-card">
+                    <div class="trainer-photo">
+                        <span>🤸‍♂️</span>
+                    </div>
+                    <h3>Дмитрий Воронов</h3>
+                    <p>Групповые программы / Кроссфит</p>
+                    <div class="trainer-desc">Мастер спорта, заряжает энергией и помогает выйти за пределы возможного.</div>
+                </div>
+                <!-- карточка тренера 3 -->
+                <div class="trainer-card">
+                    <div class="trainer-photo">
+                        <span>🧘‍♀️</span>
+                    </div>
+                    <h3>Елена Тихомирова</h3>
+                    <p>Инструктор по йоге и пилатесу</p>
+                    <div class="trainer-desc">Сертифицированный преподаватель, мягко ведёт к гибкости и осознанности.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ФОРМА ОБРАТНОЙ СВЯЗИ (поля имя, телефон) ================= -->
+    <section id="feedback-form" class="callback-form">
+        <div class="container">
+            <div class="form-card">
+                <h2>Записаться в клуб</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="userName">Ваше имя</label>
+                        <input type="text" id="userName" name="userName" placeholder="Например, Артём" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Номер телефона</label>
+                        <input type="tel" id="userPhone" name="userPhone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <button type="submit" class="btn">✉️ Отправить заявку</button>
+                </form>
+                <p style="font-size: 0.8rem; text-align: center; margin-top: 20px; color: #7a6a5e;">Перезвоним в течение часа, подберём удобное время для визита</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ================= ПОДВАЛ С КОПИРАЙТОМ ================= -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 Фитнес-клуб «Энергия». Все права защищены.</p>
+        <p style="margin-top: 8px; font-size: 0.75rem;">Стань лучшей версией себя с нами 💪</p>
+    </div>
+</footer>
+
+<!-- Небольшой скрипт для обработки формы (имитация отправки) -->
+<script>
+    (function() {
+        const form = document.getElementById('orderForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('userName');
+                const phoneInput = document.getElementById('userPhone');
+                let isValid = true;
+
+                if (!nameInput.value.trim()) {
+                    alert('Пожалуйста, укажите ваше имя');
+                    nameInput.focus();
+                    isValid = false;
+                } else if (!phoneInput.value.trim()) {
+                    alert('Введите номер телефона, чтобы мы могли связаться с вами');
+                    phoneInput.focus();
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    alert(`Спасибо, ${nameInput.value.trim()}! Ваша заявка принята. Менеджер свяжется с вами для записи.`);
+                    nameInput.value = '';
+                    phoneInput.value = '';
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
